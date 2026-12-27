@@ -160,9 +160,13 @@ class MCD(BaseDetector):
                 self.detector_.fit(X=X, y=y)
                 break
             except ValueError:
-                support_fraction = support_fraction + 0.1
+                if support_fraction is None:
+                    support_fraction = (n_samples + n_features + 1) / (2.0 * n_samples)
+                else:
+                    support_fraction += 0.1
+
                 if support_fraction >= 1:
-                    support_fraction = None
+                    raise
                     
 
         # Use mahalanabis distance as the outlier score
